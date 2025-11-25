@@ -1,27 +1,23 @@
 package tn.esprit.Gestion_des_Départements.main;
-import  tn.esprit.Gestion_des_Départements.entities.*;
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+
+import tn.esprit.Gestion_des_Départements.entities.*;
+
 public class Main {
     public static void main(String[] args) {
 
-        DepartementHashSet gestion = new DepartementHashSet();
+        AffectationHashMap gestion = new AffectationHashMap();
+
+        Employe e1 = new Employe(1, "Ali", 1200);
+        Employe e2 = new Employe(2, "Sami", 1500);
+        Employe e3 = new Employe(3, "Mouna", 1300);
 
         Departement d1 = new Departement(1, "Informatique", 20);
         Departement d2 = new Departement(2, "RH", 10);
-        Departement d3 = new Departement(3, "Marketing", 15);
-        Departement d4 = new Departement(1, "Informatique", 20);  // doublon
 
-        gestion.ajouterDepartement(d1);
-        gestion.ajouterDepartement(d2);
-        gestion.ajouterDepartement(d3);
-        gestion.ajouterDepartement(d4);
+        gestion.ajouterEmployeDepartement(e1, d1);
+        gestion.ajouterEmployeDepartement(e2, d1);
+        gestion.ajouterEmployeDepartement(e3, d2);
 
-        gestion.afficherDepartements();
-
-        System.out.println("Recherche par nom (RH) : " + gestion.rechercherDepartement("RH"));
-
-        gestion.trierDepartementsParId();
-        gestion.trierDepartementsParNomEtNombreEmployes();
+        gestion.afficherEmployesEtDepartements();
     }
 }
